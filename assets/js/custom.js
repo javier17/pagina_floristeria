@@ -142,6 +142,11 @@ $(function() {
             // Set ititial filtering
             $menu.isotope({ filter: ".menu_breakfast, .menu-text_breakfast" });
 
+            // Recalculate menu grids as their images finish loading.
+            $menu.imagesLoaded().progress(function() {
+                $menu.isotope('layout');
+            });
+
             // Filter items on click
             $(".menu_nav").on('click', 'a', function(e) {
                 var elem = $(this);
